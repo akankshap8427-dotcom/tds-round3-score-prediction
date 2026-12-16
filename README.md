@@ -18,7 +18,7 @@ The app calculates the final average as the arithmetic mean of the five round sc
 
 ## Local setup
 
-The notebook reads `ML-Points-TDS-26.csv` and `TDS_Round3_Discrete_Synthetic_Labelled_Dataset gpt.csv` from the Downloads folder. The score sheet supplies the student's Round 1 and Round 2 scores; model training and evaluation use the synthetic file. The real score sheet contains other students' results and is not included in this public repository.
+The notebook reads `ML-Points-TDS-26.csv` and a synthetic labelled dataset from the Downloads folder. The score sheet supplies the student's Round 1 and Round 2 scores; model training and evaluation use the synthetic dataset. The real score sheet contains other students' results and is not included in this public repository.
 
 When the notebook runs from the project folder in Jupyter, it saves the trained model bundle under `models/round3_models.joblib` and the profile defaults in `student_profile.json` beside the notebook. The app uses the packages listed in `requirements.txt`; they are installed from the project folder with `python -m pip install -r requirements.txt`. The local app starts from that folder with `streamlit run app.py`.
 
