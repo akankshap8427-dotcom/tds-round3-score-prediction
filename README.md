@@ -1,15 +1,31 @@
-# Round 3 prediction app
+# Round 3 Score Prediction
 
-## Files
-- `round3_steps_1_to_6.ipynb`: data preparation, training, evaluation, predictions, trend chart, what-if arithmetic, and model export.
-- `app.py`: Streamlit dashboard. It reads the exported model bundle and displays predictions, metrics, charts, and the separate what-if simulator.
-- `requirements.txt`: Python packages.
+This project estimates Round 3, Round 4, and Round 5 scores from Round 1 and Round 2. The Streamlit app also shows model evaluation results, a score trend chart, and a separate what-if calculator.
+
+## Project files
+
+- `app.py` runs the Streamlit app.
+- `round3_models.joblib` contains the trained models and evaluation results used by the app. The app can load it from the repository root or from a `models` folder.
+- `round3_steps_1_to_6.ipynb` shows the data preparation, model comparisons, predictions, and model export steps.
+- `requirements.txt` lists the Python packages needed to run the app.
+- `student_profile.json` provides the starting name and R1/R2 values for the app's editable profile fields.
+
+## Data and limitations
+
+The score sheet is used to look up the entered student's Round 1 and Round 2 scores. Model training and evaluation use synthetic labelled data, not actual future student results. The reported metrics describe performance on held-out synthetic profiles; they do not guarantee accuracy on real scores.
+
+The app calculates the final average as the equal-weight mean of all five rounds. Confirm that this matches the society's scoring rule.
 
 ## Run locally
-1. Create and activate a Python virtual environment in this folder, then install packages with `python -m pip install -r requirements.txt`.
-2. Open and run every cell in the notebook. In Colab, upload the real score CSV and the synthetic labelled CSV when prompted. The notebook saves `models/round3_models.joblib` and `student_profile.json` to its current working folder.
-3. Keep the app and generated `models` folder together. For a local run, keep `student_profile.json` beside `app.py`.
-4. Run `streamlit run app.py` from this folder.
 
-## Deployment preparation
-The code is ready to connect to a hosting service, but has not been published. Do not add the real score CSV or `student_profile.json` to a public repository. If publishing with the student's personal values, configure Streamlit secrets `student_name`, `round_1_score`, and `round_2_score` in the hosting dashboard. The deployed page may make those values visible to its audience. Enter the AI benchmark in the app only if the society gives it to you.
+1. Keep the two CSV files used by the notebook in your Downloads folder. The real score sheet contains other students' scores, so do not add it to this public repository.
+2. Open this notebook from the project folder in Jupyter and run its cells. It reads your R1/R2 from the score sheet and writes the model bundle to `models/round3_models.joblib` and your profile to `student_profile.json` in the notebook's working folder.
+3. In a terminal opened in the folder containing `app.py`, install the packages with `python -m pip install -r requirements.txt`.
+4. Run `streamlit run app.py`.
+
+## Deployed app and profile data
+
+The app is deployed on Streamlit Community Cloud from this GitHub repository. The profile fields are editable, so visitors can enter another name and R1/R2 scores and get that person's estimates.
+
+Because this repository is public, `student_profile.json` and the name and scores inside it are also public. Keep it in the repository only if you are comfortable sharing those values. If you remove it, the app still runs, but it starts with the default name `Student` and scores of 0 and 0 unless profile values are configured in Streamlit Secrets.
+
