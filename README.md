@@ -14,18 +14,17 @@ This project estimates Round 3, Round 4, and Round 5 scores from Round 1 and Rou
 
 The score sheet is used to look up the entered student's Round 1 and Round 2 scores. Model training and evaluation use synthetic labelled data, not actual future student results. The reported metrics describe performance on held-out synthetic profiles; they do not guarantee accuracy on real scores.
 
-The app calculates the final average as the equal-weight mean of all five rounds. Confirm that this matches the society's scoring rule.
+The app calculates the final average as the arithmetic mean of the five round scores.
 
-## Run locally
+## Local setup
 
-1. Keep the two CSV files used by the notebook in your Downloads folder. The real score sheet contains other students' scores, so do not add it to this public repository.
-2. Open this notebook from the project folder in Jupyter and run its cells. It reads your R1/R2 from the score sheet and writes the model bundle to `models/round3_models.joblib` and your profile to `student_profile.json` in the notebook's working folder.
-3. In a terminal opened in the folder containing `app.py`, install the packages with `python -m pip install -r requirements.txt`.
-4. Run `streamlit run app.py`.
+The notebook reads `ML-Points-TDS-26.csv` and `TDS_Round3_Discrete_Synthetic_Labelled_Dataset gpt.csv` from the Downloads folder. The score sheet supplies the student's Round 1 and Round 2 scores; model training and evaluation use the synthetic file. The real score sheet contains other students' results and is not included in this public repository.
+
+When the notebook runs from the project folder in Jupyter, it saves the trained model bundle under `models/round3_models.joblib` and the profile defaults in `student_profile.json` beside the notebook. The app uses the packages listed in `requirements.txt`; they are installed from the project folder with `python -m pip install -r requirements.txt`. The local app starts from that folder with `streamlit run app.py`.
 
 ## Deployed app and profile data
 
 The app is deployed on Streamlit Community Cloud from this GitHub repository. The profile fields are editable, so visitors can enter another name and R1/R2 scores and get that person's estimates.
 
-Because this repository is public, `student_profile.json` and the name and scores inside it are also public. Keep it in the repository only if you are comfortable sharing those values. If you remove it, the app still runs, but it starts with the default name `Student` and scores of 0 and 0 unless profile values are configured in Streamlit Secrets.
+Because this repository is public, `student_profile.json` and the name and scores inside it are also publicly accessible. Removing the file does not stop the app; without profile values in Streamlit Secrets, it starts with the default name `Student` and scores of 0 and 0.
 
