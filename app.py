@@ -80,8 +80,6 @@ for target in ("r3", "r4", "r5"):
     raw = float(model.predict(x_mine)[0])
     future[target] = float(np.clip(raw, bundle["score_min"], bundle["score_max"]))
 final_average = (r1 + r2 + future["r3"] + future["r4"] + future["r5"]) / 5
-direct_average = float(bundle["regressors"]["final_avg"].predict(x_mine)[0])
-category = bundle["classifier"].predict(x_mine)[0]
 regression_category = "High" if final_average >= 80 else ("Average" if final_average >= 60 else "Low")
 
 st.subheader(f"Results for {name}")
@@ -97,16 +95,6 @@ p2.metric("Predicted Round 4", f"{future['r4']:.1f}")
 p3.metric("Predicted Round 5", f"{future['r5']:.1f}")
 p4.metric("Calculated final average", f"{final_average:.1f}")
 p5.metric("Category from predicted average", regression_category)
-st.caption(f"Independent classifier prediction: {category}. This model can disagree with the category calculated from the regression-based average.")
-st.caption("Your Round 3 prediction is the model's estimate. It is not the society's AI-generated benchmark.")
-st.caption(f"Direct final-average model estimate for comparison: {direct_average:.1f}")
-
-with st.expander("Optional society AI benchmark comparison"):
-    st.info("Enter the benchmark only if the society has given it to you. This value is displayed for comparison and is never fed into the ML model.")
-    has_benchmark = st.checkbox("I have the society benchmark")
-    if has_benchmark:
-        ai_benchmark = st.number_input("AI benchmark for Round 3", min_value=-50.0, max_value=100.0, value=0.0, step=1.0)
-        st.metric("Your model prediction minus benchmark", f"{future['r3'] - ai_benchmark:+.1f}")
 
 st.markdown("### Score trend")
 fig, ax = plt.subplots(figsize=(9, 4))
@@ -161,5 +149,6 @@ with st.expander("Data, features and limitations"):
         f"Selected regression models: {bundle['selected_regressor_names']}. "
         f"Selected classifier: {bundle['selected_classifier_name']}."
     )
+
 
 
