@@ -142,8 +142,7 @@ with st.expander("Data, features and limitations"):
         "Evaluation holds out entire synthetic source profiles to reduce leakage."
     )
     st.write(
-        "Synthetic evaluation does not guarantee real-world accuracy. Your predictions are estimates. "
-        "The five-round average assumes equal weighting; confirm the society's formula."
+        "Synthetic evaluation does not guarantee real-world accuracy."
     )
     st.write(
         f"Selected regression models: {bundle['selected_regressor_names']}. "
